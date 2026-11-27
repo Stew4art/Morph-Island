@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="morph-island.png" width="160" alt="Morph Island">
+</p>
+
 # Morph Island
 
 **A modern Dynamic Island experience for Windows.**
