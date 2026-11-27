@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080d">
+<meta name="description" content="Morph Island — a new dimension of Windows. A modern interactive floating island for your desktop.">
+<title>Morph Island — Your Desktop. Your Universe.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #08080d;
+  --panel: #11111b;
+  --purple: #a78bfa;
+  --pink: #e879f9;
+  --text: #f7f5ff;
+  --muted: #9693a8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 15%, #7139b52b, transparent 42%),
+    radial-gradient(ellipse at 90% 65%, #a855f71a, transparent 35%);
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+  width: min(1120px, 90%);
+  margin: auto;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a78bfa, #7138c8);
+  display: grid;
+  place-items: center;
+  color: #09070e;
+  font-size: 22px;
+  box-shadow: 0 0 25px #a78bfa55;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nav-links a:hover { color: white; }
+
+.nav-button {
+  border: 1px solid #ffffff25;
+  border-radius: 30px;
+  padding: 11px 19px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.nav-button:hover {
+  border-color: var(--purple);
+  background: #a78bfa18;
+}
+
+.hero {
+  width: min(1120px, 90%);
+  margin: auto;
+  min-height: 710px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 80px 0 110px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #a78bfa45;
+  background: #a78bfa0c;
+  color: #c4b5fd;
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #a78bfa;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #a78bfa;
+}
+
+h1 {
+  font-size: clamp(58px, 10vw, 112px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -7px;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #fff 5%, #c4b5fd 42%, #d879f9 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: clamp(15px, 2vw, 19px);
+  line-height: 1.8;
+  max-width: 570px;
+  margin: 28px auto 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 35px;
+}
+
+.button {
+  padding: 17px 26px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: .25s;
+}
+
+.button-primary {
+  background: linear-gradient(110deg, #c4a5ff, #a855f7);
+  color: #10091b;
+  box-shadow: 0 8px 40px #a855f744;
+}
+
+.button-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 50px #a855f777;
+}
+
+.button-secondary {
+  border: 1px solid #ffffff24;
+  background: #ffffff08;
+}
+
+.button-secondary:hover {
+  border-color: #a78bfa;
+  background: #a78bfa12;
+}
+
+.meta {
+  margin-top: 22px;
+  color: #777487;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.preview {
+  width: min(720px, 92%);
+  margin: 20px auto 0;
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+}
+
+.preview-glow {
+  position: absolute;
+  width: 80%;
+  height: 90%;
+  left: 10%;
+  top: 10%;
+  background: #8b5cf6;
+  filter: blur(100px);
+  opacity: .18;
+  z-index: -1;
+}
+
+.island {
+  width: min(440px, 90%);
+  margin: auto;
+  min-height: 100px;
+  border: 1px solid #ffffff25;
+  background: linear-gradient(145deg, #191923, #08080d);
+  border-radius: 30px;
+  padding: 19px 22px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  box-shadow: 0 25px 80px #00000099, inset 0 1px #ffffff10;
+}
+
+.album {
+  width: 57px;
+  height: 57px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #c084fc, #6d28d9 65%, #17102b);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.track {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.track strong { font-size: 13px; }
+.track small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+.equalizer {
+  height: 23px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.equalizer span {
+  width: 3px;
+  border-radius: 4px;
+  background: #c4a5fd;
+  animation: wave .8s ease-in-out infinite alternate;
+}
+
+.equalizer span:nth-child(1) { height: 9px; }
+.equalizer span:nth-child(2) { height: 20px; animation-delay: .2s; }
+.equalizer span:nth-child(3) { height: 13px; animation-delay: .4s; }
+.equalizer span:nth-child(4) { height: 17px; animation-delay: .1s; }
+
+.preview-caption {
+  margin-top: 20px;
+  color: #716d83;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.section {
+  width: min(1060px, 90%);
+  margin: auto;
+  padding: 110px 0;
+}
+
+.section-label {
+  color: #b69aff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.section h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  letter-spacing: -2px;
+  line-height: 1.12;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-top: 17px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 45px;
+}
+
+.feature {
+  border: 1px solid #ffffff13;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #171521, #0d0d14);
+  padding: 29px;
+  transition: .3s;
+}
+
+.feature:hover {
+  transform: translateY(-6px);
+  border-color: #a78bfa65;
+  box-shadow: 0 15px 40px #8b5cf61a;
+}
+
+.feature-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #a78bfa18;
+  border: 1px solid #a78bfa30;
+  border-radius: 14px;
+  font-size: 21px;
+  margin-bottom: 23px;
+}
+
+.feature h3 { font-size: 16px; }
+.feature p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+.download {
+  width: min(1060px, 90%);
+  margin: 40px auto 110px;
+  padding: 75px 25px;
+  text-align: center;
+  border: 1px solid #a78bfa35;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 100%, #8b5cf628, transparent 65%),
+    #11101a;
+  position: relative;
+  overflow: hidden;
+}
+
+.download h2 {
+  font-size: clamp(32px, 5vw, 55px);
+  letter-spacing: -2px;
+}
+
+.download p {
+  color: var(--muted);
+  margin: 17px 0 29px;
+  font-size: 14px;
+}
+
+footer {
+  border-top: 1px solid #ffffff12;
+  padding: 30px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #777487;
+  font-size: 11px;
+}
+
+footer a:hover { color: white; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes wave {
+  from { transform: scaleY(.5); }
+  to { transform: scaleY(1.2); }
+}
+
+@media (max-width: 700px) {
+  nav { height: 72px; }
+  .nav-links { display: none; }
+  .hero { min-height: auto; padding: 100px 0 70px; }
+  h1 { letter-spacing: -4px; }
+  .features { grid-template-columns: 1fr; }
+  .section { padding: 75px 0; }
+  .island { padding: 15px; }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#">
+    <span class="logo-icon">◈</span>
+    MORPH ISLAND
+  </a>
+
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#features">Features</a>
+    <a href="#download">Download</a>
+  </div>
+
+  <a class="nav-button" href="https://github.com/Stew4art/Morph-Island">GITHUB ↗</a>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">
+    <span class="dot"></span>
+    A NEW WINDOWS EXPERIENCE
+  </div>
+
+  <h1>
+    YOUR DESKTOP.<br>
+    <span class="gradient-text">YOUR UNIVERSE.</span>
+  </h1>
+
+  <p class="subtitle">
+    Meet Morph Island. A modern interactive floating island
+    that brings a new dimension to your Windows desktop.
+  </p>
+
+  <div class="actions">
+    <a class="button button-primary"
+       href="https://github.com/Stew4art/Morph-Island/releases/latest">
+      ↓ DOWNLOAD FREE
+    </a>
+
+    <a class="button button-secondary"
+       href="#experience">
+      DISCOVER MORE →
+    </a>
+  </div>
+
+  <div class="meta">FREE · WINDOWS · VERSION 1.0.0</div>
+
+  <div class="preview" id="experience">
+    <div class="preview-glow"></div>
+
+    <div class="island">
+      <div class="album">◈</div>
+
+      <div class="track">
+        <strong>Morph Island</strong>
+        <small>Your desktop. Your universe.</small>
+      </div>
+
+      <div class="equalizer">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="preview-caption">
+      A DIFFERENT WAY TO EXPERIENCE WINDOWS
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-label">01 / THE EXPERIENCE</div>
+  <h2>Small island.<br><span class="gradient-text">Big possibilities.</span></h2>
+
+  <p class="section-description">
+    A fresh approach to desktop interaction.
+    Designed to bring useful controls closer to you.
+  </p>
+
+  <div class="features">
+    <article class="feature">
+      <div class="feature-icon">◈</div>
+      <h3>Interactive Island</h3>
+      <p>A floating desktop panel that gives your Windows experience a fresh look.</p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">♫</div>
+      <h3>Music Controls</h3>
+      <p>Keep music playback controls close while you work and explore.</p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">✧</div>
+      <h3>Modern Design</h3>
+      <p>A clean visual experience inspired by the Dynamic Island concept.</p>
+    </article>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="section-label">02 / GET MORPH ISLAND</div>
+  <h2>Ready to <span class="gradient-text">morph?</span></h2>
+  <p>Your desktop deserves something different.</p>
+
+  <a class="button button-primary"
+     href="https://github.com/Stew4art/Morph-Island/releases/latest">
+    ↓ DOWNLOAD MORPH ISLAND
+  </a>
+
+  <div class="meta">VERSION 1.0.0 · FREE</div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#">
+    <span class="logo-icon">◈</span>
+    MORPH ISLAND
+  </a>
+
+  <span>MAKE YOUR DESKTOP COME ALIVE.</span>
+
+  <a href="https://github.com/Stew4art/Morph-Island">
+    GITHUB ↗
+  </a>
+
+  <span>© 2026</span>
+</footer>
+
+</body>
+</html>
