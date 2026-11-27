@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="morph-island.png" width="160" alt="Morph Island">
+  <img src="03b3cb96-366d-46c6-8d3b-9146075b5b88.png" width="160" alt="Morph Island">
 </p>
 
 # Morph Island
