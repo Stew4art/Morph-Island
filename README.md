@@ -12,9 +12,9 @@ Morph Island brings an interactive floating island to your desktop. A clean, mod
 
 <p align="center">
 
-  **[ ↓ DOWNLOAD MORPH ISLAND ](https://github.com/Stew4art/Morph-Island/releases/latest)**
+  **[ ↓ DOWNLOAD MORPH ISLAND ](https://github.com/Stew4art/Morph-Island/releases)**
 
-  `FREE` · `WINDOWS` · `VERSION 1.0.0`
+  `FREE` · `WINDOWS` · `VERSION 1.0.-`
 
 </p>
 
@@ -46,7 +46,7 @@ Get the latest version of Morph Island for free.
 
 <p align="center">
 
-  **[ DOWNLOAD MORPH ISLAND 1.0.0 →](https://github.com/Stew4art/Morph-Island/releases/latest)**
+  **[ DOWNLOAD MORPH ISLAND 1.0.0 →](https://github.com/Stew4art/Morph-Island/releases)**
 
 </p>
 
